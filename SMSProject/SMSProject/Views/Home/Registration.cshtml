@@ -1,0 +1,149 @@
+﻿
+@{
+    ViewBag.Title = "Registration";
+}
+
+<html>
+<head>
+
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 col-lg-6 p-2 mx-auto mt-3 p-2 shadow rounded border border-2  ">
+
+                <div class="text-center fs-3 text-bg-dark p-3 mb-3">Registration <span class="bg-warning">Example</span></div>
+
+                <form method="post" id="form1">
+
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your name" id="name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email ID</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" id="email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Enter your Password" id="password">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" placeholder="Enter your Confirm Password" id="c_password">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">DOB</label>
+                        <input type="date" class="form-control" placeholder="" id="dob">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Gender</label><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="gender" value="Male">
+                            <label class="form-check-label">Male</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="gender" value="Female">
+                            <label class="form-check-label">Female</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">College</label>
+                        <select class="form-select" id="college">
+                            <option selected>Select College</option>
+                            <option value="a">ABC College</option>
+                            <option value="b">XYZ Institute</option>
+                            <option value="c">PQR University</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Course</label>
+                        <select class="form-select" id="course">
+                            <option selected>Select Course</option>
+                            <option value="b.tech">B.Tech</option>
+                            <option value="bca">BCA</option>
+                            <option value="diploma">Diploma</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Year</label>
+                        <select class="form-select" id="year">
+                            <option selected>Select Year</option>
+                            <option value="first">First Year</option>
+                            <option value="second">Second Year</option>
+                            <option value="third">Third Year</option>
+                            <option value="fourth">Fourth Year</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-control" placeholder="Enter your Address" id="address">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" id="btn" class="btn btn-success btn-lg">
+                            Register
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+
+    <script>
+            $(document).ready(function() {
+                $("#btn").click(function() {
+                    $("#btn").prop("disabled", true)
+                    var name = $("#name").val()
+                    var email = $("#email").val()
+                    var password = $("#password").val()
+                    var dob = $("#dob").val()
+                    var gender = $("#gender").val()
+                    var college = $("#college").val()
+                    var course = $("#course").val()
+                    var year = $("#year").val()
+                    var address = $("#address").val()
+
+
+                    if (name != null && name != "" && email != null && email != "" && password != null && password != "" && dob != null && dob != "" && gender != null && gender != "" && college != null && college != "" && course != null && course != "" && year != null && year != "" && address != null && address != "")
+        {
+                        //alert('data Saved Successfully')
+                        $.ajax({
+                            url: '/home/Registration',
+                            type: 'post',
+                            data: { 'name': name, 'email': email, 'dob': dob, 'gender': gender, 'college': college, 'course': course, 'year': year,  'address': address },
+                            success: function(res) {
+                    document.getElementById("form1").reset();
+                    alert(res)
+
+                            },
+                            error: function() {
+                    document.getElementById("form1").reset();
+
+                    alert('Error')
+
+                            }
+            })
+
+                }
+        else
+        {
+            alert('Please fill the fields')
+                }
+    })
+            })
+    </script>
+</body>
+</html>
